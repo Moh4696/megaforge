@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MEGAFORGE | Robots, built to change</title>
+<meta name="description" content="MEGAFORGE toy store. Collector-grade converting robot figures. Scroll to watch them change.">
+<meta name="theme-color" content="#EE1C47">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MEGAFORGE | Robots, built to change">
+<meta property="og:description" content="Collector-grade converting robot figures. Scroll and watch each one transform from robot to vehicle.">
+<meta property="og:url" content="https://moh4696.github.io/megaforge/">
+<meta property="og:image" content="https://moh4696.github.io/megaforge/docs/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://moh4696.github.io/megaforge/docs/preview.jpg">
+<link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/chakra-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/optimus.webp" as="image">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- MEGAFORGE crest: original mark, a cut-corner shield with an M and a spark notch punched out -->
+    <symbol id="crest" viewBox="0 0 200 200">
+      <path fill-rule="evenodd" d="M44 8H156L192 44V124L100 194L8 124V44Z M100 24L110 41L100 58L90 41Z M52 68H76L100 100L124 68H148V146H124V106L100 138L76 106V146H52Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="loader-crest"><use href="#crest"/></svg>
+  <div class="loader-txt"><span>FORGING</span><b id="loaderPct">0</b></div>
+</div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="MEGAFORGE home">
+    <svg class="brand-crest"><use href="#crest"/></svg>
+    <span class="brand-wm">MEGAFORGE</span>
+  </a>
+  <div class="nav-jp" aria-hidden="true">メガフォージ<small>TOY CO. / EST. 2026</small></div>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#transform" data-goto="0">Robots</a>
+    <a href="#shelf">Shelf</a>
+    <a href="#collector">Collector</a>
+    <button class="cart-btn" id="cartBtn" aria-label="Open cart">Cart <b id="cartCount">0</b></button>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ============ THEATRE: hero + the three transformations, one pinned viewport ============ -->
+<section class="track" id="transform">
+  <div class="theatre" id="theatre">
+    <div class="th-bg" id="thBg"></div>
+    <div class="th-wipe" id="thWipe"></div>
+    <div class="th-grid" id="thGrid"></div>
+
+    <div class="crest-giant" id="crestGiant" aria-hidden="true"><svg><use href="#crest"/></svg></div>
+
+    <div class="bigname" data-i="0" aria-hidden="true">OPTIMUS</div>
+    <div class="bigname" data-i="1" aria-hidden="true">BUMBLEBEE</div>
+    <div class="bigname" data-i="2" aria-hidden="true">MIDNIGHT</div>
+
+    <div class="hero-copy" id="heroCopy">
+      <p class="eyebrow"><span class="dot"></span>Series 01 &middot; Collector-grade converting figures</p>
+      <h1 class="hero-title">
+        <span class="ln"><span>Robots,</span></span>
+        <span class="ln"><span>built to</span></span>
+        <span class="ln"><span class="hl">change.</span></span>
+      </h1>
+      <p class="hero-sub">Every figure on our shelf converts from robot to vehicle by hand. Scroll down and watch them do it.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-light" href="#shelf">Shop the line</a>
+        <button class="btn btn-ghost" data-goto="0">Watch them change</button>
+      </div>
+    </div>
+
+    <div class="scroll-cue" id="scrollCue" aria-hidden="true"><span>Scroll to convert</span><i></i></div>
+
+    <!-- chapter copy, one per robot -->
+    <article class="ch-copy" data-i="0" style="--ink:#16152a">
+      <p class="ch-no">No.01 &middot; Leader class</p>
+      <h2 class="ch-name">Optimus Prime</h2>
+      <p class="ch-line">Commander to cab-over truck in 34 steps.</p>
+      <ol class="ch-steps"></ol>
+      <div class="meter"><span>Robot</span><div class="meter-bar"><i></i></div><span>Truck</span></div>
+      <div class="ch-read"><b class="step-n">00</b><span>/ 34 steps</span></div>
+      <div class="ch-buy"><b class="price">$64</b><button class="btn btn-ink add" data-sku="optimus">Add to cart</button></div>
+    </article>
+    <article class="ch-copy" data-i="1" style="--ink:#1d1606">
+      <p class="ch-no">No.02 &middot; Deluxe class</p>
+      <h2 class="ch-name">Bumblebee</h2>
+      <p class="ch-line">Scout to classic compact car in 18 steps.</p>
+      <ol class="ch-steps"></ol>
+      <div class="meter"><span>Robot</span><div class="meter-bar"><i></i></div><span>Car</span></div>
+      <div class="ch-read"><b class="step-n">00</b><span>/ 18 steps</span></div>
+      <div class="ch-buy"><b class="price">$29</b><button class="btn btn-ink add" data-sku="bumblebee">Add to cart</button></div>
+    </article>
+    <article class="ch-copy" data-i="2" style="--ink:#f4efe4">
+      <p class="ch-no">No.03 &middot; Midnight collector edition</p>
+      <h2 class="ch-name">Optimus Prime<small>Midnight blue</small></h2>
+      <p class="ch-line">Every part, laid out. Then back together as a truck.</p>
+      <ol class="ch-steps"></ol>
+      <div class="meter"><span>Robot</span><div class="meter-bar"><i></i></div><span>Truck</span></div>
+      <div class="ch-read"><b class="step-n">00</b><span>/ 41 steps</span></div>
+      <div class="ch-buy"><b class="price">$89</b><button class="btn btn-ink add" data-sku="midnight">Add to cart</button></div>
+    </article>
+
+    <!-- the three window boxes: hero shelf, then each one becomes the stage -->
+    <div class="boxes" id="boxes"></div>
+
+    <div class="parts" id="parts" aria-hidden="true"></div>
+    <canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
+
+    <div class="hud" id="hud" aria-hidden="true">
+      <span data-i="0">01</span><span data-i="1">02</span><span data-i="2">03</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHELF ============ -->
+<section class="shelf" id="shelf">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="dot"></span>In stock &middot; ships in 48 hours</p>
+    <h2 class="sec-title">The shelf</h2>
+    <div class="mode-toggle" role="group" aria-label="Show figures as">
+      <button class="on" data-mode="robot">Robot mode</button>
+      <button data-mode="vehicle">Vehicle mode</button>
+    </div>
+  </div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<!-- ============ COLLECTOR DROP ============ -->
+<section class="drop" id="collector">
+  <div class="drop-art" id="dropArt">
+    <div class="drop-tilt">
+      <img src="assets/img/poster.webp" alt="Series 01 collector art print: a red, white and blue robot with a launcher on a red grid" loading="lazy">
+      <div class="glare"></div>
+    </div>
+  </div>
+  <div class="drop-copy">
+    <p class="eyebrow"><span class="dot"></span>The collector drop</p>
+    <h2 class="sec-title">Series 01<br>art print</h2>
+    <p>A numbered A2 print of the Series 01 key art comes free with every Leader class order, while they last.</p>
+    <div class="drop-meter"><div><i style="width:62%"></i></div><span><b>312</b> of 500 claimed</span></div>
+    <div class="hero-ctas">
+      <button class="btn btn-light add" data-sku="print">Add print, $25</button>
+      <a class="btn btn-ghost" href="#shelf">Shop Leader class</a>
+    </div>
+    <p class="credit">Print artwork by サブジェクトゼロ (Subject Zero).</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <a class="brand" href="#top"><svg class="brand-crest"><use href="#crest"/></svg><span class="brand-wm">MEGAFORGE</span></a>
+    <form class="news" id="news" novalidate>
+      <label for="newsEmail">New drops, first.</label>
+      <div><input id="newsEmail" type="email" placeholder="you@example.com" autocomplete="email" required><button class="btn btn-light" type="submit">Sign up</button></div>
+      <p class="news-msg" id="newsMsg" role="status"></p>
+    </form>
+  </div>
+  <div class="foot-bot">
+    <p>Design preview: prices and stock are samples and no orders are taken. MEGAFORGE is an independent toy retailer. Transformers, Optimus Prime, Bumblebee and all related characters are trademarks of Hasbro. Character artwork is used for illustration; see credits.</p>
+    <p>&copy; 2026 MEGAFORGE Toy Co.</p>
+  </div>
+</footer>
+
+<aside class="cart" id="cart" aria-label="Cart" aria-hidden="true">
+  <div class="cart-head"><h3>Your cart</h3><button class="cart-x" id="cartX" aria-label="Close cart">Close</button></div>
+  <ul class="cart-list" id="cartList"></ul>
+  <div class="cart-foot">
+    <div class="cart-sum"><span>Subtotal</span><b id="cartSum">$0</b></div>
+    <button class="btn btn-red" id="checkout">Checkout</button>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
